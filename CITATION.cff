@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+title: cbct-pulp-segmentation-tips
+message: >-
+  If you use this workflow, please cite the TIPs paper by Zhong et al. —
+  the segmentation method is theirs. Cite this repository only as the
+  wrapper/reproducibility artefact.
+type: software
+authors:
+  - family-names: Reymus
+    given-names: Marcel
+    affiliation: >-
+      Department of Conservative Dentistry and Periodontology,
+      LMU University Hospital, LMU Munich, Germany
+    orcid: 'https://orcid.org/0000-0001-9040-5623'
+repository-code: 'https://github.com/mreymus/cbct-pulp-segmentation-tips'
+abstract: >-
+  Reproducible Google Colab workflow for automated pulp cavity segmentation
+  from dental CBCT volumes using the TIPs framework (Zhong et al. 2025).
+  Provides an end-to-end notebook (DICOM to NIfTI to three-pass nnU-Net /
+  U-Mamba inference), four documented compatibility patches for current
+  Python/PyTorch runtimes, and version pinning. The segmentation method
+  itself is TIPs and is used unmodified with its published weights.
+keywords:
+  - CBCT
+  - dental pulp
+  - segmentation
+  - deep learning
+  - nnU-Net
+  - TIPs
+  - endodontics
+license: MIT
+version: 1.0.0
+date-released: '2026-07-17'
+references:
+  - type: article
+    title: >-
+      TIPs: Tooth instance and pulp segmentation based on hierarchical
+      extraction and fusion of anatomical priors from cone-beam CT
+    authors:
+      - family-names: Zhong
+        given-names: Tao
+      - family-names: Ning
+        given-names: Yang
+      - family-names: Wu
+        given-names: Xueyang
+      - family-names: Ye
+        given-names: Li
+      - family-names: Li
+        given-names: Chichi
+      - family-names: Zhang
+        given-names: Yu
+      - family-names: Du
+        given-names: Yu
+    journal: Artificial Intelligence in Medicine
+    volume: 169
+    year: 2025
+    start: 103247
+    doi: 10.1016/j.artmed.2025.103247
+    license: Apache-2.0
+    repository-code: 'https://github.com/TaoZhong11/TIPs'

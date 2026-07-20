@@ -1,0 +1,50 @@
+NOTICE
+======
+
+This repository contains ONLY original work by Marcel Reymus (LMU Munich),
+released under the MIT License (see LICENSE):
+
+  - notebooks/TIPs_pulp_segmentation_colab.ipynb
+  - src/patch_tips.py
+  - documentation under docs/
+
+It does NOT redistribute any part of TIPs or its trained weights. The notebook
+clones TIPs from its official repository at run time and modifies the working
+copy in place.
+
+Third-party software used at run time
+-------------------------------------
+
+TIPs — Tooth Instance and Pulp segmentation
+  Copyright (c) Tao Zhong et al.
+  Licensed under the Apache License, Version 2.0
+  https://github.com/TaoZhong11/TIPs
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Zhong T, Ning Y, Wu X, Ye L, Li C, Zhang Y, Du Y.
+  TIPs: Tooth instance and pulp segmentation based on hierarchical extraction
+  and fusion of anatomical priors from cone-beam CT.
+  Artificial Intelligence in Medicine 2025;169:103247.
+  https://doi.org/10.1016/j.artmed.2025.103247
+
+Modifications made to TIPs by this wrapper
+------------------------------------------
+
+src/patch_tips.py modifies the cloned TIPs working copy at run time. The
+modifications restore compatibility with Python 3.12 / PyTorch 2.x and remove a
+hard-coded input size limit. They do NOT alter the network architecture, the
+trained weights, the anatomical priors, or the inference logic:
+
+  1. torch.load(...) calls in nnunetv2/ receive weights_only=False
+     (PyTorch >= 2.6 changed the default; the TIPs checkpoints contain NumPy
+     objects and would fail to load).
+  2. TIPs.py: the relative nnUNet_results path is replaced by an absolute one.
+  3. TIPs.py: the 600-voxel limit that skips resampling for large volumes is
+     removed, so that clinical CBCT volumes are resampled as intended.
+  4. nnU-Net trainer modules importing monai are renamed to *.disabled; their
+     import fails under Python 3.12 and they are unused during TIPs inference.
+
+Further third-party software (installed at run time, not redistributed):
+  nnU-Net (Apache-2.0), U-Mamba (Apache-2.0), Mamba / mamba_ssm (Apache-2.0),
+  causal-conv1d (BSD-3-Clause), dcm2niix (BSD-3-Clause).
+Each remains under its own license.
